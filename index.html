@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Quest Game</title>
+</head>
+<body>
+    <h1>Welcome to Math Quest!</h1>
+    <p>Solve the math problems below:</p>
+    <form id="quiz-form">
+        <label for="question1">1. What is 2 + 2?</label><br>
+        <input type="text" id="question1" name="question1"><br>
+        <label for="question2">2. What is 5 * 6?</label><br>
+        <input type="text" id="question2" name="question2"><br>
+        <button type="submit">Submit Answers</button>
+    </form>
+    <div id="result"></div>
+
+    <script>
+        const form = document.getElementById('quiz-form');
+        const resultDiv = document.getElementById('result');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+            let score = 0;
+            const answers = [4, 30];
+            const userAnswers = [
+                parseInt(document.getElementById('question1').value),
+                parseInt(document.getElementById('question2').value)
+            ];
+
+            userAnswers.forEach((answer, index) => {
+                if (answer === answers[index]) {
+                    score++;
+                }
+            });
+
+            resultDiv.innerHTML = `<h2>Your score: ${score} out of ${answers.length}</h2>`;
+        });
+    </script>
+</body>
+</html>
