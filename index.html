@@ -3,40 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Math Quest Game</title>
+    <title>Math Quest</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; }
+        h1 { text-align: center; }
+        #game { display: flex; flex-direction: column; align-items: center; }
+        .button { margin: 5px; padding: 10px 20px; font-size: 16px; }
+    </style>
 </head>
 <body>
-    <h1>Welcome to Math Quest!</h1>
-    <p>Solve the math problems below:</p>
-    <form id="quiz-form">
-        <label for="question1">1. What is 2 + 2?</label><br>
-        <input type="text" id="question1" name="question1"><br>
-        <label for="question2">2. What is 5 * 6?</label><br>
-        <input type="text" id="question2" name="question2"><br>
-        <button type="submit">Submit Answers</button>
-    </form>
-    <div id="result"></div>
-
+    <div id="game">
+        <h1>Welcome to Math Quest</h1>
+        <p>Select your weapon:</p>
+        <select id="weapon">
+            <option value="sword">Sword</option>
+            <option value="staff">Magic Staff</option>
+            <option value="bow">Bow and Arrow</option>
+        </select>
+        <p>Select difficulty:</p>
+        <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+        </select>
+        <button class="button" id="startGame">Start Game</button>
+        <div id="scoreBoard" style="margin-top: 20px;"></div>
+    </div>
     <script>
-        const form = document.getElementById('quiz-form');
-        const resultDiv = document.getElementById('result');
-
-        form.addEventListener('submit', function(event) {
-            event.preventDefault();
-            let score = 0;
-            const answers = [4, 30];
-            const userAnswers = [
-                parseInt(document.getElementById('question1').value),
-                parseInt(document.getElementById('question2').value)
-            ];
-
-            userAnswers.forEach((answer, index) => {
-                if (answer === answers[index]) {
-                    score++;
-                }
-            });
-
-            resultDiv.innerHTML = `<h2>Your score: ${score} out of ${answers.length}</h2>`;
+        let score = 0;
+        document.getElementById('startGame').addEventListener('click', function() {
+            const weapon = document.getElementById('weapon').value;
+            const difficulty = document.getElementById('difficulty').value;
+            // Start game logic here
+            alert(`Game started with ${weapon} at ${difficulty} difficulty!`);
+            score = Math.floor(Math.random() * 100); // Example scoring
+            document.getElementById('scoreBoard').innerText = `Score: ${score}`;
         });
     </script>
 </body>
